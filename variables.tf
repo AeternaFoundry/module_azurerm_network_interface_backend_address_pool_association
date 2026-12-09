@@ -5,12 +5,22 @@ Required:
     - backend_address_pool_id
     - ip_configuration_name
     - network_interface_id
+Optional:
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
 EOT
 
   type = map(object({
     backend_address_pool_id = string
     ip_configuration_name   = string
     network_interface_id    = string
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
